@@ -1,0 +1,283 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "courier-new", sans-serif;
+font-weight: 400;
+font-style: normal;
+}
+
+h1, h2, h3 {
+font-family: "boiga-fill", sans-serif;
+font-weight: 300;
+letter-spacing: 0.1em;
+font-style: normal;
+}
+
+body {
+  color: black;
+  min-height: 100vh;
+  background-image: url('bg.jpg'); /* replace with your image path */
+  background-size: cover;     /* scale image to cover screen */
+  background-position: center; /* center the image */
+  background-repeat: no-repeat; /* don’t repeat */
+  background-attachment: fixed; /* optional: stays fixed when scrolling */
+}
+
+#index_pic {
+  width: 150px;
+}
+
+/* Flex Layout */
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0,0,0,0.2);
+  gap: 20px;
+
+  min-height: 100vh;
+  padding: 20px;
+  text-align: center;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(245, 202, 208, 0.8);
+  gap: 20px;
+  padding: 2%;
+  text-align: center;
+    border-radius: 20px;
+}
+
+/* Button */
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  font-size: 16px;
+  text-decoration: none;
+  background: #ff398a;
+  color: white;
+  border-radius: 8px;
+  transition: 0.2s;
+  width: 20%;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+  background: white;
+  color: #ff398a;
+}
+
+.btn2 {
+  display: inline-block;
+  padding: 12px 24px;
+  font-size: 16px;
+  text-decoration: none;
+  background: #ff398a;
+  color: white;
+  border-radius: 8px;
+  transition: 0.2s;
+  width: 80%;
+}
+
+.btn2:hover {
+  transform: scale(1.05);
+  background: white;
+  color: #ff398a;
+}
+
+/* Stack cards */
+.card {
+  background: #1e1e1e;
+  padding: 30px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.slideshow {
+  position: relative;
+  max-width: 900px;
+  width: 70%;
+  margin: 0 auto;
+}
+
+.slideshow img {
+  width: 100%;
+  border-radius: 16px;
+}
+
+/* Pfeile */
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: lightpink;
+  border: none;
+  color: #ff398a;
+  font-size: 24px;
+  padding: 10px 14px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.left { left: 10px; }
+.right { right: 10px; }
+
+/* Thumbnails */
+.thumbnails {
+  display: none;
+  gap: 10px;
+  margin-top: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.thumbnails img {
+  width: 120px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 10px;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: 0.2s;
+}
+
+.thumbnails img:hover {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+
+/* Responsive */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 24px;
+  }
+
+  button {
+    width: 100%;
+  }
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  background: transparent; /* entfernt weißen Hintergrund */
+}
+
+/* Track */
+input[type="range"]::-webkit-slider-runnable-track {
+  background: #ffd6e7;
+  height: 6px;
+  border-radius: 999px;
+  border: none;
+}
+
+input[type="range"]::-moz-range-track {
+  background: #ffd6e7;
+  height: 6px;
+  border-radius: 999px;
+  border: none;
+}
+
+/* Thumb */
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 50px;
+  height: 50px;
+  background: url("pixelheart.png") center/contain no-repeat;
+  border: none;
+  margin-top: -14px; /* wichtig: zentriert den Thumb auf dem Track */
+  cursor: pointer;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 50px;
+  height: 50px;
+  background: url("pixelheart.png") center/contain no-repeat;
+  border: none;
+  cursor: pointer;
+}
+
+
+details {
+  max-width: 500px;
+  margin: 20px auto;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  transition: all 0.25s ease;
+  font-family: sans-serif;
+  color: black;
+}
+
+details h3 {
+  color: #ff398a;
+}
+
+.detail_img {
+  max-height: 60px;
+}
+
+/* hover effect */
+details:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(0,0,0,0.12);
+}
+
+summary {
+  font-size: 1.2rem;
+  color: black;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  position: relative;
+  padding-right: 25px;
+}
+
+/* remove default triangle */
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* custom arrow */
+summary::after {
+  content: "▾";
+  position: absolute;
+  right: 0;
+  top: 0;
+  transition: transform 0.25s ease;
+}
+
+/* rotate arrow when open */
+details[open] summary::after {
+  transform: rotate(180deg);
+}
+
+/* content text */
+details p {
+  margin-top: 12px;
+  line-height: 1.5;
+  color: black;
+  animation: fadeIn 0.3s ease;
+}
+
+/* smooth open animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
